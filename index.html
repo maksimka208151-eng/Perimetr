@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Visualization</title>
+<title>Perimetr — каркас, захват и швы</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Visualization" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Perimetr — каркас, захват и швы" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;Visualization&lt;/title&gt;
+&lt;title&gt;Perimetr — каркас, захват и швы&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -1814,18 +1814,20 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/script&gt;
 &lt;div id=&quot;perimetr-motion&quot;&gt;
   &lt;h2&gt;Perimetr · кинематика и силы&lt;/h2&gt;
-  &lt;div class=&quot;viz-row text-small&quot;&gt;&lt;span&gt;Концептуальная модель&lt;/span&gt;&lt;span&gt;Гладкая арка · три контактные зоны · обычные приводные колёса&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;viz-row text-small&quot;&gt;&lt;span&gt;Концепт v2&lt;/span&gt;&lt;span&gt;Стойка → плечо → скат → конёк · размеры и швы условные&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;viz-controls&quot;&gt;
-    &lt;label class=&quot;form-label&quot;&gt;Вид&lt;select class=&quot;form-select&quot; id=&quot;pm-view&quot;&gt;&lt;option value=&quot;arch&quot;&gt;Движение по арке&lt;/option&gt;&lt;option value=&quot;section&quot;&gt;Поперечный захват&lt;/option&gt;&lt;option value=&quot;seam&quot;&gt;Проезд через шов&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label class=&quot;form-label&quot;&gt;Вид&lt;select class=&quot;form-select&quot; id=&quot;pm-view&quot;&gt;&lt;option value=&quot;arch&quot;&gt;Каркас палатки и робот&lt;/option&gt;&lt;option value=&quot;detail&quot;&gt;Робот и узел крупно&lt;/option&gt;&lt;option value=&quot;section&quot;&gt;Поперечный захват&lt;/option&gt;&lt;option value=&quot;seam&quot;&gt;Колёса на профиле шва&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
     &lt;label class=&quot;form-label&quot;&gt;Доступная сторона&lt;select class=&quot;form-select&quot; id=&quot;pm-side&quot;&gt;&lt;option value=&quot;inner&quot;&gt;Внутренняя, со стороны помещения&lt;/option&gt;&lt;option value=&quot;outer&quot;&gt;Наружная, поверх арки&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
   &lt;/div&gt;
-  &lt;div class=&quot;viz-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; id=&quot;pm-play&quot;&gt;▶ Движение&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;pm-top&quot;&gt;Вершина арки&lt;/button&gt;&lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; id=&quot;pm-forces&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;Силы&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;
+  &lt;div class=&quot;viz-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; id=&quot;pm-play&quot;&gt;▶ Движение&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;pm-start&quot;&gt;Установка&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;pm-shoulder&quot;&gt;Плечо&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;pm-top&quot;&gt;Конёк&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;pm-weld&quot;&gt;Шов стойки&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;viz-row&quot;&gt;&lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; id=&quot;pm-forces&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;Силы&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; id=&quot;pm-pauses&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;Паузы перед швами и узлами&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;
   &lt;div id=&quot;pm-scene&quot;&gt;&lt;svg id=&quot;pm-svg&quot; role=&quot;img&quot; aria-label=&quot;Движение робота по пневмобаллону и силы, действующие на робот&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
   &lt;div class=&quot;viz-row text-small&quot; id=&quot;pm-legend&quot;&gt;&lt;span&gt;G — вес&lt;/span&gt;&lt;span&gt;F — тяга / торможение&lt;/span&gt;&lt;span&gt;R — суммарная нормальная реакция&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;viz-grid&quot; id=&quot;pm-metrics&quot;&gt;&lt;/div&gt;
   &lt;div id=&quot;pm-status&quot; class=&quot;text-small&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;viz-controls&quot; id=&quot;pm-controls&quot;&gt;
-    &lt;label class=&quot;form-label&quot;&gt;Положение на арке &lt;output id=&quot;pm-pos-out&quot;&gt;&lt;/output&gt;&lt;input class=&quot;form-range&quot; id=&quot;pm-pos&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.1&quot; value=&quot;50&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;form-label&quot;&gt;Установка и маршрут &lt;output id=&quot;pm-pos-out&quot;&gt;&lt;/output&gt;&lt;input class=&quot;form-range&quot; id=&quot;pm-pos&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.1&quot; value=&quot;14&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;form-label&quot; data-spatial&gt;Поворот вида &lt;output id=&quot;pm-yaw-out&quot;&gt;&lt;/output&gt;&lt;input class=&quot;form-range&quot; id=&quot;pm-yaw&quot; type=&quot;range&quot; min=&quot;-65&quot; max=&quot;65&quot; step=&quot;1&quot; value=&quot;28&quot;&gt;&lt;/label&gt;
     &lt;label class=&quot;form-label&quot; data-seam hidden&gt;Проезд шва &lt;output id=&quot;pm-step-out&quot;&gt;&lt;/output&gt;&lt;input class=&quot;form-range&quot; id=&quot;pm-step&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.1&quot; value=&quot;32&quot;&gt;&lt;/label&gt;
     &lt;label class=&quot;form-label&quot;&gt;Масса &lt;output id=&quot;pm-mass-out&quot;&gt;&lt;/output&gt;&lt;input class=&quot;form-range&quot; id=&quot;pm-mass&quot; type=&quot;range&quot; min=&quot;0.5&quot; max=&quot;5&quot; step=&quot;0.1&quot; value=&quot;2&quot;&gt;&lt;/label&gt;
     &lt;label class=&quot;form-label&quot;&gt;Сумма боковых прижимов C &lt;output id=&quot;pm-clamp-out&quot;&gt;&lt;/output&gt;&lt;input class=&quot;form-range&quot; id=&quot;pm-clamp&quot; type=&quot;range&quot; min=&quot;10&quot; max=&quot;200&quot; step=&quot;1&quot; value=&quot;100&quot;&gt;&lt;/label&gt;
@@ -1849,43 +1851,78 @@ html&gt;body{padding:0}&lt;/style&gt;
 (()=&gt;{
  &#x27;use strict&#x27;;
  const root=document.getElementById(&#x27;perimetr-motion&#x27;), $=id=&gt;root.querySelector(&#x27;#pm-&#x27;+id), svg=$(&#x27;svg&#x27;);
- const defaults={view:&#x27;arch&#x27;,side:&#x27;inner&#x27;,pos:50,step:32,mass:2,clamp:100,mu:.4,beta:20,height:8,width:30,radius:25,forces:true};
+ const defaults={view:&#x27;arch&#x27;,side:&#x27;inner&#x27;,pos:14,step:32,mass:.5,clamp:102,mu:.4,beta:14,height:8,width:30,radius:25,forces:true,pauses:true,yaw:28};
  let s={...defaults},running=false,last=0,raf=0;
- const NS=&#x27;http://www.w3.org/2000/svg&#x27;, colors={G:&#x27;var(--viz-series-2)&#x27;,F:&#x27;var(--viz-series-1)&#x27;,R:&#x27;var(--viz-series-3)&#x27;,N:&#x27;var(--viz-series-3)&#x27;};
- function el(tag,attrs={},parent=svg){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=&gt;e.setAttribute(k,v));parent.append(e);return e;}
- function text(x,y,str,anchor=&#x27;start&#x27;,parent=svg){const e=el(&#x27;text&#x27;,{x,y,&#x27;text-anchor&#x27;:anchor},parent);e.textContent=str;return e;}
- function line(x1,y1,x2,y2,stroke=&#x27;var(--border)&#x27;,w=1,parent=svg){return el(&#x27;line&#x27;,{x1,y1,x2,y2,stroke,&#x27;stroke-width&#x27;:w,&#x27;stroke-linecap&#x27;:&#x27;round&#x27;},parent);}
- function circle(x,y,r,fill,stroke=&#x27;var(--foreground)&#x27;,w=1,parent=svg){return el(&#x27;circle&#x27;,{cx:x,cy:y,r,fill,stroke,&#x27;stroke-width&#x27;:w},parent);}
+ const NS=&#x27;http://www.w3.org/2000/svg&#x27;, colors={G:&#x27;var(--viz-series-2)&#x27;,F:&#x27;var(--viz-series-1)&#x27;,R:&#x27;var(--viz-series-3)&#x27;,N:&#x27;var(--viz-series-3)&#x27;,H:&#x27;var(--viz-series-3)&#x27;,seam:&#x27;var(--viz-series-4)&#x27;,node:&#x27;var(--viz-series-5)&#x27;};
+ let layer=svg;
+ function el(tag,attrs={},parent=layer){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=&gt;e.setAttribute(k,v));parent.append(e);return e;}
+ function text(x,y,str,anchor=&#x27;start&#x27;,parent=layer){const e=el(&#x27;text&#x27;,{x,y,&#x27;text-anchor&#x27;:anchor},parent);e.textContent=str;return e;}
+ function line(x1,y1,x2,y2,stroke=&#x27;var(--border)&#x27;,w=1,parent=layer){return el(&#x27;line&#x27;,{x1,y1,x2,y2,stroke,&#x27;stroke-width&#x27;:w,&#x27;stroke-linecap&#x27;:&#x27;round&#x27;},parent);}
+ function circle(x,y,r,fill,stroke=&#x27;var(--foreground)&#x27;,w=1,parent=layer){return el(&#x27;circle&#x27;,{cx:x,cy:y,r,fill,stroke,&#x27;stroke-width&#x27;:w},parent);}
  function arrow(x,y,dx,dy,label,kind=&#x27;R&#x27;,scale=1){if(!s.forces||Math.hypot(dx,dy)&lt;.05)return;const len=Math.hypot(dx,dy)*scale,ux=dx/Math.hypot(dx,dy),uy=dy/Math.hypot(dx,dy),xx=x+ux*len,yy=y+uy*len;line(x,y,xx,yy,colors[kind],2.5);el(&#x27;path&#x27;,{d:`M ${xx-ux*8-uy*4} ${yy-uy*8+ux*4} L ${xx} ${yy} L ${xx-ux*8+uy*4} ${yy-uy*8-ux*4}`,fill:&#x27;none&#x27;,stroke:colors[kind],&#x27;stroke-width&#x27;:2});if(label)text(xx+ux*12,yy+uy*12+4,label,ux&lt;-.3?&#x27;end&#x27;:ux&gt;.3?&#x27;start&#x27;:&#x27;middle&#x27;);}
- function model(){const a=Math.PI*(1-s.pos/100),sig=s.side===&#x27;outer&#x27;?1:-1,g=s.mass*9.81,b=s.beta*Math.PI/180;const n0=s.clamp*Math.sin(b)+sig*g*Math.sin(a),demand=Math.abs(g*Math.cos(a)),capacity=s.mu*(s.clamp+Math.max(0,n0));return {a,sig,g,b,n0,demand,capacity,normal:sig*g*Math.sin(a),ft:-g*Math.cos(a),valid:n0&gt;=-1e-8};}
+ const add=(a,b)=&gt;a.map((v,i)=&gt;v+b[i]),mul=(a,k)=&gt;a.map(v=&gt;v*k),sub=(a,b)=&gt;add(a,mul(b,-1)),norm=a=&gt;Math.hypot(...a),unit=a=&gt;mul(a,1/norm(a)),mix=(a,b,t)=&gt;add(mul(a,1-t),mul(b,t));
+ const vertices=[[-2,.25,0],[-2,1.85,0],[-1.65,2.35,0],[0,3,0],[1.65,2.35,0],[2,1.85,0],[2,.25,0]];
+ const samples=[vertices[0]], lengths=[0];
+ function append(p){const len=norm(sub(p,samples.at(-1)));if(len&gt;1e-8){lengths.push(lengths.at(-1)+len);samples.push(p);}}
+ function straight(p){const a=samples.at(-1),n=Math.max(2,Math.ceil(norm(sub(p,a))/.025));for(let i=1;i&lt;=n;i++)append(mix(a,p,i/n));}
+ for(let i=1;i&lt;vertices.length-1;i++){const v=vertices[i],incoming=unit(sub(v,vertices[i-1])),outgoing=unit(sub(vertices[i+1],v)),pre=sub(v,mul(incoming,.16)),post=add(v,mul(outgoing,.16));straight(pre);for(let j=1;j&lt;=24;j++){const t=j/24;append(add(add(mul(pre,(1-t)**2),mul(v,2*t*(1-t))),mul(post,t*t)));}}
+ straight(vertices.at(-1));const totalLength=lengths.at(-1);
+ function route(q){const d=Math.max(0,Math.min(1,q))*totalLength;let lo=1,hi=lengths.length-1;while(lo&lt;hi){const mid=(lo+hi)&gt;&gt;1;if(lengths[mid]&lt;d)lo=mid+1;else hi=mid;}const i=lo;return mix(samples[i-1],samples[i],(d-lengths[i-1])/(lengths[i]-lengths[i-1]));}
+ function nearestQ(p){let best=Infinity,q=0;samples.forEach((v,i)=&gt;{const d=norm(sub(v,p));if(d&lt;best){best=d;q=lengths[i]/totalLength;}});return q;}
+ const joints=vertices.slice(1,-1).map((v,i)=&gt;({q:nearestQ(v),point:v,type:&#x27;node&#x27;,label:&#x27;У&#x27;+(i+1)}));
+ const seams=[.105,.385,.615,.895].map((q,i)=&gt;({q,point:route(q),type:&#x27;seam&#x27;,label:&#x27;Ш&#x27;+(i+1)}));
+ const obstacles=[...joints,...seams].sort((a,b)=&gt;a.q-b.q).map(o=&gt;({...o,stop:8+92*Math.max(0,o.q-.18/totalLength)}));
+ function pose(){const q=Math.max(0,(s.pos-8)/92),p=route(q),t=unit(sub(route(Math.min(1,q+.001)),route(Math.max(0,q-.001)))),sig=s.side===&#x27;outer&#x27;?1:-1,n=[-t[1]*sig,t[0]*sig,0],dock=Math.min(1,s.pos/8);return {q,p,t,n,dock,center:add(p,mul(n,(1-dock)*.65)),sig};}
+ function model(){const poseData=pose(),{t,n,sig}=poseData,a=Math.atan2(t[0],-t[1]),g=s.mass*9.81,b=s.beta*Math.PI/180,n0=s.clamp*Math.sin(b)+g*n[1],demand=g*Math.abs(t[1]),capacity=s.mu*(s.clamp+Math.max(0,n0));return {...poseData,a,g,b,n0,demand,capacity,normal:g*n[1],ft:g*t[1],valid:n0&gt;=-1e-8};}
  function stat(label,value){return `&lt;div&gt;&lt;div class=&quot;text-small&quot;&gt;${label}&lt;/div&gt;&lt;div class=&quot;pm-value&quot;&gt;${value}&lt;/div&gt;&lt;/div&gt;`;}
  const fmt=n=&gt;n.toLocaleString(&#x27;ru-RU&#x27;,{maximumFractionDigits:1});
- function metric(m){$(&#x27;metrics&#x27;).innerHTML=stat(&#x27;Центральная реакция N₀&#x27;,fmt(m.n0)+&#x27; Н&#x27;)+stat(&#x27;Требуемая тяга |F|&#x27;,fmt(m.demand)+&#x27; Н&#x27;)+stat(&#x27;Предел сцепления μΣN&#x27;,m.valid?fmt(m.capacity)+&#x27; Н&#x27;:&#x27;нет равновесия&#x27;);}
+ function metric(m){if(m.dock&lt;1){$(&#x27;metrics&#x27;).innerHTML=stat(&#x27;Установка&#x27;,fmt(m.dock*100)+&#x27; %&#x27;)+stat(&#x27;Поддержка H&#x27;,fmt(m.g)+&#x27; Н&#x27;)+stat(&#x27;Приводы движения&#x27;,&#x27;Остановлены&#x27;);return;}$(&#x27;metrics&#x27;).innerHTML=stat(&#x27;Центральная реакция N₀&#x27;,fmt(m.n0)+&#x27; Н&#x27;)+stat(&#x27;Требуемая тяга |F|&#x27;,fmt(m.demand)+&#x27; Н&#x27;)+stat(&#x27;Предел сцепления μΣN&#x27;,m.valid?fmt(m.capacity)+&#x27; Н&#x27;:&#x27;нет равновесия&#x27;);}
  function status(m){if(!m.valid)return &#x27;Нет равновесия: центральный контакт потребовал бы притяжения. Заданный захват не удерживает эту позу.&#x27;;if(m.demand&gt;m.capacity)return &#x27;Недостаточно сцепления: требуемая тяга больше предела модели.&#x27;;return &#x27;Равновесие возможно в упрощённой модели. Смятие, опрокидывание и прочность оболочки не проверены.&#x27;;}
- function arch(W,H,m){
-   const R=Math.min(W*.34,180),cx=W/2,cy=H-60,tube=18;
-   el(&#x27;path&#x27;,{d:`M ${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy}`,fill:&#x27;none&#x27;,stroke:&#x27;var(--viz-series-1)&#x27;,&#x27;stroke-opacity&#x27;:.2,&#x27;stroke-width&#x27;:tube*2});
-   el(&#x27;path&#x27;,{d:`M ${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy}`,fill:&#x27;none&#x27;,stroke:&#x27;var(--border)&#x27;,&#x27;stroke-width&#x27;:1});
-   line(cx-R-25,cy+22,cx+R+25,cy+22);text(cx,H-12,&#x27;Плавная арка · геометрия условная&#x27;,&#x27;middle&#x27;);
-   const n=[m.sig*Math.cos(m.a),-m.sig*Math.sin(m.a)],t=[Math.sin(m.a),Math.cos(m.a)];
-   const x=cx+(R+m.sig*(tube+17))*Math.cos(m.a),y=cy-(R+m.sig*(tube+17))*Math.sin(m.a);
-   const group=el(&#x27;g&#x27;,{transform:`translate(${x} ${y}) rotate(${Math.atan2(t[1],t[0])*180/Math.PI})`});
-   el(&#x27;rect&#x27;,{x:-27,y:-9,width:54,height:18,rx:5,fill:&#x27;var(--card)&#x27;,stroke:&#x27;var(--foreground)&#x27;,&#x27;stroke-width&#x27;:2},group);
-   [-18,18].forEach(wx=&gt;circle(wx,m.sig===1?12:-12,6,&#x27;var(--foreground)&#x27;,&#x27;var(--foreground)&#x27;,1,group));
-   const k=Math.min(1.6,70/m.g);
-   arrow(x,y,0,m.g,&#x27;G&#x27;,&#x27;G&#x27;,k);
-   arrow(x,y,t[0]*m.ft,t[1]*m.ft,&#x27;F&#x27;,&#x27;F&#x27;,k);
-   arrow(x,y,n[0]*m.normal,n[1]*m.normal,&#x27;R&#x27;,&#x27;R&#x27;,k);
-   text(14,24,s.side===&#x27;inner&#x27;?&#x27;Внутренняя сторона&#x27;:&#x27;Наружная сторона&#x27;);
-   text(14,46,`Уклон по ходу: ${fmt(90-s.pos*1.8)}°`);
-   metric(m);$(&#x27;status&#x27;).textContent=(Math.abs(s.pos-50)&lt;4?(s.side===&#x27;inner&#x27;?&#x27;На вершине вес отрывает робот от баллона. &#x27;:&#x27;На вершине вес прижимает робот к баллону. &#x27;):&#x27;&#x27;)+status(m);
+ function station(q,m){const p=route(q),t=unit(sub(route(Math.min(1,q+.001)),route(Math.max(0,q-.001)))),n=[-t[1]*m.sig,t[0]*m.sig,0],distance=Math.min(...seams.map(o=&gt;Math.abs(q-o.q)*totalLength*1000)),lift=m.dock===1&amp;&amp;distance&lt;s.width/2+s.radius?(wheel(distance).z-s.radius)/1000:0;return {p:add(p,mul(m.n,(1-m.dock)*.65)),t,n,lift};}
+ function radial(st,angle,r){return add(st.p,add(mul(st.n,r*Math.cos(angle)),[0,0,r*Math.sin(angle)]));}
+ function conflict(m){if(m.dock&lt;1)return false;const lim=(90+s.beta)*Math.PI/180;for(const off of [-.06,0,.06]){const st=station(Math.max(0,Math.min(1,m.q+off/totalLength)),m);for(let i=0;i&lt;=40;i++){const p=radial(st,-lim+2*lim*i/40,.19+st.lift);if(joints.some(j=&gt;p[2]&gt;=-.025&amp;&amp;p[2]&lt;=5.4&amp;&amp;Math.hypot(p[0]-j.point[0],p[1]-j.point[1])&lt;.16))return true;}}return false;}
+ function projector(box,m,close){const yaw=s.yaw*Math.PI/180,raw=p=&gt;[p[0]*Math.cos(yaw)+p[2]*Math.sin(yaw),-p[1]+.25*(-p[0]*Math.sin(yaw)+p[2]*Math.cos(yaw))];let k,ox,oy;
+  if(close){k=Math.min((box.w-28)/1.05,(box.h-70)/1.05);const c=raw(add(m.center,mul(m.n,.08)));ox=box.x+box.w/2-c[0]*k;oy=box.y+box.h*.52-c[1]*k;}
+  else {const points=[...samples,...samples.map(p=&gt;add(p,[0,0,5.4])),[-2,0,0],[2,0,5.4],m.center].map(raw),xs=points.map(p=&gt;p[0]),ys=points.map(p=&gt;p[1]),xmin=Math.min(...xs)-.4,xmax=Math.max(...xs)+.4,ymin=Math.min(...ys)-.3,ymax=Math.max(...ys)+.3;k=Math.min((box.w-20)/(xmax-xmin),(box.h-60)/(ymax-ymin));ox=box.x+box.w/2-(xmin+xmax)/2*k;oy=box.y+box.h*.53-(ymin+ymax)/2*k;}
+  const P=p=&gt;{const a=raw(p);return [ox+a[0]*k,oy+a[1]*k];};P.k=k;return P;
  }
+ function path3(points,P,color,width,opacity=1,fill=&#x27;none&#x27;){return el(&#x27;path&#x27;,{d:points.map((p,i)=&gt;(i?&#x27;L&#x27;:&#x27;M&#x27;)+P(p).join(&#x27; &#x27;)).join(&#x27; &#x27;),fill,stroke:color,&#x27;stroke-width&#x27;:width,&#x27;stroke-linejoin&#x27;:&#x27;round&#x27;,&#x27;stroke-linecap&#x27;:&#x27;round&#x27;,opacity});}
+ function ring(q,r,P,color,width){const st=station(q,{...model(),dock:1}),points=[];for(let i=0;i&lt;=64;i++)points.push(radial(st,i*Math.PI/32,r));return path3(points,P,color,width);}
+ function robot(P,m,close){const lim=(55+(35+s.beta)*m.dock)*Math.PI/180,stations=[station(Math.max(0,m.q-.06/totalLength),m),station(Math.min(1,m.q+.06/totalLength),m)],angles=[-lim,0,lim],rp=(st,a,r)=&gt;radial(st,a,r+st.lift),rr=.135+2*s.radius/1000+.02;
+  // Longitudinal module plates join two articulated curved support rows.
+  angles.forEach(a=&gt;{const pts=[rp(stations[0],a-.14,rr+.01),rp(stations[1],a-.14,rr+.01),rp(stations[1],a+.14,rr+.01),rp(stations[0],a+.14,rr+.01)];pts.push(pts[0]);path3(pts,P,&#x27;var(--foreground)&#x27;,1,1,&#x27;var(--card)&#x27;);});
+  stations.forEach((st,idx)=&gt;{const cuts=[-lim,-.55,.55,lim];for(let j=0;j&lt;3;j++){const pts=[];for(let i=0;i&lt;=20;i++)pts.push(rp(st,cuts[j]+(cuts[j+1]-cuts[j])*i/20,rr));path3(pts,P,&#x27;var(--foreground)&#x27;,close?8:4);path3(pts,P,&#x27;var(--card)&#x27;,close?4:2);}
+   [-.55,.55].forEach(a=&gt;{const p=P(rp(st,a,rr));circle(p[0],p[1],close?4:2,&#x27;var(--viz-series-1)&#x27;,&#x27;var(--foreground)&#x27;);});
+   angles.forEach(a=&gt;{const p=P(rp(st,a,.135+s.radius/1000)),r=Math.max(close?4:2,s.radius/1000*P.k);circle(p[0],p[1],r,&#x27;var(--foreground)&#x27;);const v=P(add(rp(st,a,.135+s.radius/1000),mul(st.t,.02)));line(p[0],p[1],v[0],v[1],&#x27;var(--card)&#x27;,1);});
+  });
+  const sensor=P(add(m.center,mul(m.n,.15)));circle(sensor[0],sensor[1],close?4:2,&#x27;var(--viz-series-1)&#x27;,&#x27;var(--viz-series-1)&#x27;);
+ }
+ function stage(m){if(m.dock&lt;1)return &#x27;Установка на стойку&#x27;;if(m.q&lt;.2)return &#x27;Подъём по вертикальной стойке&#x27;;if(m.q&gt;.8)return &#x27;Спуск по вертикальной стойке&#x27;;const j=joints.find(j=&gt;Math.abs(j.q-m.q)*totalLength&lt;.25);if(j)return j.label===&#x27;У3&#x27;?&#x27;Коньковый узел&#x27;:j.label+&#x27; · переход стойка / скат&#x27;;return m.q&lt;.5?&#x27;Подъём по скату&#x27;:&#x27;Спуск по скату&#x27;;}
+ function checkpoint(){return obstacles.find(o=&gt;Math.abs(s.pos-o.stop)&lt;.025);}
+ function spatialStatus(m){const cp=checkpoint(),collision=conflict(m);if(m.dock&lt;1)return &#x27;Установка оператором: разомкнутые боковые модули подводятся к стойке и закрываются. Самостоятельный заезд с пола не моделируется.&#x27;;if(collision)return &#x27;Пересечение габарита захвата с продольным баллоном. Этот узел нельзя считать проходимым; требуется обход или перенос опор. Продолжение — только просмотр геометрии.&#x27;;if(cp)return (cp.type===&#x27;node&#x27;?&#x27;Пауза перед &#x27;+cp.label+&#x27;: поворот и продольный баллон. Проходимость не доказана.&#x27;:&#x27;Пауза перед &#x27;+cp.label+&#x27;: поперечный шов. Кнопка «Шов стойки» открывает профиль колёс.&#x27;)+&#x27; Продолжение показывает предполагаемую траекторию.&#x27;;const near=seams.find(o=&gt;Math.abs(o.q-m.q)*totalLength&lt;.18);if(near){const front=station(m.q+.06/totalLength,m),back=station(m.q-.06/totalLength,m);return near.label+&#x27;: передний ряд +&#x27;+fmt(front.lift*1000)+&#x27; мм, задний +&#x27;+fmt(back.lift*1000)+&#x27; мм. Подъём опор геометрический; тяга на шве не рассчитана.&#x27;;}return stage(m)+&#x27;. &#x27;+status(m);}
+ function spatialPanel(box,m,close,id){const defs=el(&#x27;defs&#x27;),clip=el(&#x27;clipPath&#x27;,{id},defs);el(&#x27;rect&#x27;,{x:box.x,y:box.y,width:box.w,height:box.h},clip);const innerClip=el(&#x27;clipPath&#x27;,{id:id+&#x27;-geometry&#x27;},defs);el(&#x27;rect&#x27;,{x:box.x,y:box.y+55,width:box.w,height:box.h-85},innerClip);const previous=layer;layer=el(&#x27;g&#x27;,{&#x27;clip-path&#x27;:`url(#${id})`});const labelsLayer=layer;layer=el(&#x27;g&#x27;,{&#x27;clip-path&#x27;:`url(#${id}-geometry)`});const P=projector(box,m,close),tube=.27*P.k;
+  if(!close){for(const z of [5.4,3.6,1.8])path3(samples.map(p=&gt;add(p,[0,0,z])),P,&#x27;var(--viz-series-1)&#x27;,tube,.16);}
+  const collision=conflict(m);joints.forEach(j=&gt;path3([j.point,add(j.point,[0,0,close?1.5:5.4])],P,collision&amp;&amp;Math.abs(j.q-m.q)&lt;.06?&#x27;var(--destructive)&#x27;:&#x27;var(--viz-series-1)&#x27;,tube,close?.2:.18));
+  if(!close){[-2,2].forEach(x=&gt;path3([[x,0,0],[x,0,5.4]],P,&#x27;var(--border)&#x27;,Math.max(1,tube*.7)));}
+  path3(samples,P,&#x27;var(--viz-series-1)&#x27;,tube,.25);
+  if(!close){const routeLine=path3(samples,P,&#x27;var(--viz-series-1)&#x27;,1.5,.65);routeLine.setAttribute(&#x27;stroke-dasharray&#x27;,&#x27;4 5&#x27;);}
+  seams.forEach(o=&gt;ring(o.q,.14,P,colors.seam,close?Math.max(2,s.width/1000*P.k):2));
+  joints.forEach(o=&gt;{ring(o.q,.143,P,colors.node,close?4:2);if(!close){const p=P(o.point);circle(p[0],p[1],3,colors.node,colors.node);}});
+  robot(P,m,close);
+  if(close){const origin=add(m.center,mul(m.n,.25)),p=P(origin),vectors=m.dock&lt;1?[[[0,-m.g,0],&#x27;G&#x27;],[[0,m.g,0],&#x27;H&#x27;]]:[[[0,-m.g,0],&#x27;G&#x27;],[mul(m.t,m.ft),&#x27;F&#x27;],[mul(m.n,m.normal),&#x27;R&#x27;]];vectors.forEach(([v,k])=&gt;{const end=P(add(origin,v));arrow(p[0],p[1],(end[0]-p[0])/P.k,(end[1]-p[1])/P.k,k,k,48/m.g);});}
+  else {const p=P(m.center);circle(p[0],p[1],Math.max(12,.27*P.k),&#x27;none&#x27;,&#x27;var(--foreground)&#x27;,1);}
+  layer=labelsLayer;if(!close)text(box.x+12,box.y+23,box.w&lt;350?&#x27;Каркас · передняя рама&#x27;:&#x27;Каркас · маршрут по передней раме&#x27;);
+  if(close){text(box.x+12,box.y+23,&#x27;Дугообразный захват · 3 модуля&#x27;);text(box.x+12,box.y+44,m.dock&lt;1?&#x27;H — поддержка при установке&#x27;:&#x27;Оболочка показана полупрозрачной&#x27;);}
+  text(box.x+box.w/2,box.y+box.h-10,close?&#x27;Передний и задний ряды опор&#x27;:&#x27;Швы и расположение узлов условные&#x27;,&#x27;middle&#x27;);layer=previous;
+ }
+ function arch(W,H,m){const stacked=W&lt;650;const boxes=stacked?[{x:0,y:0,w:W,h:H*.48},{x:0,y:H*.48,w:W,h:H*.52}]:[{x:0,y:0,w:W*.54,h:H},{x:W*.54,y:0,w:W*.46,h:H}];spatialPanel(boxes[0],m,false,&#x27;pm-full-clip&#x27;);spatialPanel(boxes[1],m,true,&#x27;pm-close-clip&#x27;);metric(m);if(m.dock&lt;1)$(&#x27;metrics&#x27;).innerHTML=stat(&#x27;Установка&#x27;,fmt(m.dock*100)+&#x27; %&#x27;)+stat(&#x27;Поддержка H&#x27;,fmt(m.g)+&#x27; Н&#x27;)+stat(&#x27;Приводы движения&#x27;,&#x27;Остановлены&#x27;);$(&#x27;status&#x27;).textContent=spatialStatus(m);}
+ function detail(W,H,m){spatialPanel({x:0,y:0,w:W,h:H},m,true,&#x27;pm-only-clip&#x27;);metric(m);$(&#x27;status&#x27;).textContent=spatialStatus(m);}
  function section(W,H,m){
    const cx=W/2,cy=H*.5+10,r=Math.min(W*.23,102),k=Math.min(.8,50/(s.clamp/2)),beta=m.b;
    circle(cx,cy,r,&#x27;var(--muted)&#x27;,&#x27;var(--border)&#x27;);
    line(cx-r-25,cy,cx+r+25,cy);text(cx,cy+5,&#x27;Баллон Ø 270 мм&#x27;,&#x27;middle&#x27;);
    const cp={x:cx,y:cy-r},L={x:cx-r*Math.cos(beta),y:cy+r*Math.sin(beta)},R={x:cx+r*Math.cos(beta),y:L.y};
-   const body=cy-r-25;line(cx,body,L.x-12,L.y,&#x27;var(--foreground)&#x27;,5);line(cx,body,R.x+12,R.y,&#x27;var(--foreground)&#x27;,5);
+   const body=cy-r-25,lim=Math.PI/2+beta,arc=[];for(let i=0;i&lt;=64;i++){const a=-lim+2*lim*i/64;arc.push([cx+(r+20)*Math.sin(a),cy-(r+20)*Math.cos(a)]);}el(&#x27;path&#x27;,{d:arc.map((p,i)=&gt;(i?&#x27;L&#x27;:&#x27;M&#x27;)+p.join(&#x27; &#x27;)).join(&#x27; &#x27;),fill:&#x27;none&#x27;,stroke:&#x27;var(--foreground)&#x27;,&#x27;stroke-width&#x27;:7});
    el(&#x27;rect&#x27;,{x:cx-28,y:body-10,width:56,height:20,rx:4,fill:&#x27;var(--card)&#x27;,stroke:&#x27;var(--foreground)&#x27;,&#x27;stroke-width&#x27;:2});
    [L,R].forEach(p=&gt;{const dx=(p.x-cx)/r,dy=(p.y-cy)/r;circle(p.x+dx*8,p.y+dy*8,8,&#x27;var(--card)&#x27;);arrow(p.x,p.y,dx*s.clamp/2,dy*s.clamp/2,p===L?&#x27;Nл&#x27;:&#x27;Nп&#x27;,&#x27;N&#x27;,k);});
    circle(cp.x,cp.y-8,8,&#x27;var(--card)&#x27;);
@@ -1893,7 +1930,7 @@ html&gt;body{padding:0}&lt;/style&gt;
    arrow(cx,body,0,m.sig*m.g*Math.sin(m.a),&#x27;G⊥&#x27;,&#x27;G&#x27;,Math.min(1.4,45/m.g));
    line(cx-r*.8,cy+r+25,cx+r*.8,cy+r+25,&#x27;var(--border)&#x27;,3);text(cx,cy+r+47,&#x27;Недоступный сектор — условно&#x27;,&#x27;middle&#x27;);
    text(12,22,W&lt;480?&#x27;Сечение · верх — к роботу&#x27;:&#x27;Местное сечение: верх рисунка — к роботу&#x27;);text(12,44,`Боковые контакты: 90° + β = ${90+s.beta}°`);
-   metric(m);$(&#x27;status&#x27;).textContent=status(m);
+   metric(m);$(&#x27;status&#x27;).textContent=m.dock&lt;1?&#x27;Здесь показан захват после закрытия. Текущий этап маршрута — установка с поддержкой оператора.&#x27;:status(m);
  }
  function profile(x){return Math.abs(x)&lt;=s.width/2?s.height*.5*(1+Math.cos(2*Math.PI*x/s.width)):0;}
  // Nonpenetrating wheel envelope: max surface height + circle ordinate.
@@ -1917,19 +1954,23 @@ html&gt;body{padding:0}&lt;/style&gt;
    const phase=B.z&gt;s.radius+.1?(A.z&gt;s.radius+.1?&#x27;Оба колеса на рельефе&#x27;:&#x27;Переднее колесо проходит шов&#x27;):A.z&gt;s.radius+.1?&#x27;Заднее колесо проходит шов&#x27;:B.x&lt;=-s.width/2?&#x27;Подход к шву&#x27;:A.x&gt;=s.width/2?&#x27;Шов пройден&#x27;:&#x27;Шов между колёсами&#x27;;
    $(&#x27;status&#x27;).textContent=phase+&#x27;. Геометрический проезд задан; достаточность тяги и допустимость нагрузки на шов не рассчитаны.&#x27;;
  }
- function draw(){const W=Math.max(280,$(&#x27;scene&#x27;).clientWidth),H=W&lt;480?350:390;svg.setAttribute(&#x27;viewBox&#x27;,`0 0 ${W} ${H}`);svg.style.height=H+&#x27;px&#x27;;svg.replaceChildren();const desc=el(&#x27;desc&#x27;);desc.textContent=&#x27;Упрощённая квазистатическая модель. Стрелки показывают силы на робот, а не силы на оболочку. Анимация задаёт движение и не является динамическим расчётом.&#x27;;const m=model();({arch,section,seam}[s.view])(W,H,m);$(&#x27;legend&#x27;).innerHTML=(s.view===&#x27;section&#x27;?[[&#x27;N&#x27;,&#x27;N₀, Nл, Nп — реакции оболочки&#x27;],[&#x27;G&#x27;,&#x27;G⊥ — поперечная часть веса&#x27;]]:s.view===&#x27;seam&#x27;?[[&#x27;G&#x27;,&#x27;G — вес в местных осях&#x27;],[&#x27;N&#x27;,&#x27;N* — нормали к контакту&#x27;]]:[[&#x27;G&#x27;,&#x27;G — вес&#x27;],[&#x27;F&#x27;,&#x27;F — тяга / торможение&#x27;],[&#x27;R&#x27;,&#x27;R — сумма нормальных реакций&#x27;]]).map(([k,v])=&gt;`&lt;span&gt;&lt;i class=&quot;pm-swatch&quot; style=&quot;background:${colors[k]}&quot;&gt;&lt;/i&gt;${v}&lt;/span&gt;`).join(&#x27;&#x27;);}
- function sync(){for(const [key,v] of Object.entries(s)){const control=$(key);if(control){if(control.type===&#x27;checkbox&#x27;)control.checked=v;else control.value=v;}}root.querySelectorAll(&#x27;[data-seam]&#x27;).forEach(e=&gt;e.hidden=s.view!==&#x27;seam&#x27;);for(const [key,unit] of Object.entries({pos:&#x27; %&#x27;,step:&#x27; %&#x27;,mass:&#x27; кг&#x27;,clamp:&#x27; Н&#x27;,mu:&#x27;&#x27;,beta:&#x27;°&#x27;,height:&#x27; мм&#x27;,width:&#x27; мм&#x27;,radius:&#x27; мм&#x27;}))$(key+&#x27;-out&#x27;).textContent=fmt(s[key])+unit;draw();}
- function save(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{...s,model:&#x27;Perimetr conceptual v1&#x27;},privateContent:null}).catch(()=&gt;{});}
- function restore(data){const v=data?.modelContent;if(!v)return;for(const key of Object.keys(defaults)){if(typeof v[key]===typeof defaults[key]){const control=$(key);if(control?.type===&#x27;range&#x27;)s[key]=Math.max(+control.min,Math.min(+control.max,v[key]));else if(key===&#x27;view&#x27;&amp;&amp;[&#x27;arch&#x27;,&#x27;section&#x27;,&#x27;seam&#x27;].includes(v[key])||key===&#x27;side&#x27;&amp;&amp;[&#x27;inner&#x27;,&#x27;outer&#x27;].includes(v[key])||key===&#x27;forces&#x27;)s[key]=v[key];}}}
- function stop(){running=false;cancelAnimationFrame(raf);$(&#x27;play&#x27;).textContent=&#x27;▶ Движение&#x27;;}
- function tick(now){if(!running)return;const dt=Math.min((now-last)/1000,.05);last=now;const key=s.view===&#x27;seam&#x27;?&#x27;step&#x27;:&#x27;pos&#x27;;s[key]=Math.min(100,s[key]+dt*8);sync();if(s[key]&gt;=100){stop();save();}else raf=requestAnimationFrame(tick);}
+ function draw(){layer=svg;const W=Math.max(280,$(&#x27;scene&#x27;).clientWidth),H=s.view===&#x27;arch&#x27;?(W&lt;650?650:410):s.view===&#x27;detail&#x27;?430:W&lt;480?350:390;svg.setAttribute(&#x27;viewBox&#x27;,`0 0 ${W} ${H}`);svg.style.height=H+&#x27;px&#x27;;svg.replaceChildren();const desc=el(&#x27;desc&#x27;);desc.textContent=&#x27;Упрощённый пространственный каркас палатки. Робот имеет дугообразный охват и два ряда опор. Начальная установка выполняется оператором. Швы и узлы условные; анимация не доказывает проходимость.&#x27;;const m=model();({arch,detail,section,seam}[s.view])(W,H,m);$(&#x27;legend&#x27;).innerHTML=(s.view===&#x27;section&#x27;?[[&#x27;N&#x27;,&#x27;N₀, Nл, Nп — реакции оболочки&#x27;],[&#x27;G&#x27;,&#x27;G⊥ — поперечная часть веса&#x27;]]:s.view===&#x27;seam&#x27;?[[&#x27;G&#x27;,&#x27;G — вес в местных осях&#x27;],[&#x27;N&#x27;,&#x27;N* — нормали к контакту&#x27;]]:[[&#x27;G&#x27;,&#x27;G — вес&#x27;],[&#x27;F&#x27;,&#x27;F — тяга / торможение&#x27;],[&#x27;R&#x27;,&#x27;R — сумма нормальных реакций&#x27;],[&#x27;seam&#x27;,&#x27;Ш — поперечный шов&#x27;],[&#x27;node&#x27;,&#x27;У — соединительный узел&#x27;]]).map(([k,v])=&gt;`&lt;span&gt;&lt;i class=&quot;pm-swatch&quot; style=&quot;background:${colors[k]}&quot;&gt;&lt;/i&gt;${v}&lt;/span&gt;`).join(&#x27;&#x27;);}
+ function sync(){for(const [key,v] of Object.entries(s)){const control=$(key);if(control){if(control.type===&#x27;checkbox&#x27;)control.checked=v;else control.value=v;}}root.querySelectorAll(&#x27;[data-seam]&#x27;).forEach(e=&gt;e.hidden=s.view!==&#x27;seam&#x27;);root.querySelectorAll(&#x27;[data-spatial]&#x27;).forEach(e=&gt;e.hidden=![&#x27;arch&#x27;,&#x27;detail&#x27;].includes(s.view));for(const [key,unit] of Object.entries({pos:&#x27; %&#x27;,step:&#x27; %&#x27;,mass:&#x27; кг&#x27;,clamp:&#x27; Н&#x27;,mu:&#x27;&#x27;,beta:&#x27;°&#x27;,height:&#x27; мм&#x27;,width:&#x27; мм&#x27;,radius:&#x27; мм&#x27;,yaw:&#x27;°&#x27;}))$(key+&#x27;-out&#x27;).textContent=fmt(s[key])+unit;draw();if(!running)$(&#x27;play&#x27;).textContent=checkpoint()&amp;&amp;s.view!==&#x27;seam&#x27;?&#x27;▶ Продолжить условно&#x27;:&#x27;▶ Движение&#x27;;}
+ function save(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{...s,model:&#x27;Perimetr conceptual v2&#x27;},privateContent:null}).catch(()=&gt;{});}
+ function restore(data){const v=data?.modelContent;if(!v)return;for(const key of Object.keys(defaults)){if(v.model!==&#x27;Perimetr conceptual v2&#x27;&amp;&amp;[&#x27;pos&#x27;,&#x27;view&#x27;].includes(key))continue;if(typeof v[key]===typeof defaults[key]){const control=$(key);if(control?.type===&#x27;range&#x27;&amp;&amp;Number.isFinite(v[key]))s[key]=Math.max(+control.min,Math.min(+control.max,v[key]));else if(key===&#x27;view&#x27;&amp;&amp;[&#x27;arch&#x27;,&#x27;detail&#x27;,&#x27;section&#x27;,&#x27;seam&#x27;].includes(v[key])||key===&#x27;side&#x27;&amp;&amp;[&#x27;inner&#x27;,&#x27;outer&#x27;].includes(v[key])||[&#x27;forces&#x27;,&#x27;pauses&#x27;].includes(key))s[key]=v[key];}}}
+ function stop(){running=false;cancelAnimationFrame(raf);$(&#x27;play&#x27;).textContent=checkpoint()&amp;&amp;s.view!==&#x27;seam&#x27;?&#x27;▶ Продолжить условно&#x27;:&#x27;▶ Движение&#x27;;}
+ function tick(now){if(!running)return;const dt=Math.min((now-last)/1000,.05);last=now;const key=s.view===&#x27;seam&#x27;?&#x27;step&#x27;:&#x27;pos&#x27;,next=Math.min(100,s[key]+dt*6),cp=key===&#x27;pos&#x27;&amp;&amp;s.pauses?obstacles.find(o=&gt;o.stop&gt;s.pos+.001&amp;&amp;o.stop&lt;=next):null;s[key]=cp?cp.stop:next;sync();if(cp||s[key]&gt;=100){stop();save();}else raf=requestAnimationFrame(tick);}
  for(const key of Object.keys(defaults)){$(key).addEventListener(&#x27;input&#x27;,()=&gt;{stop();const e=$(key);s[key]=e.type===&#x27;checkbox&#x27;?e.checked:e.type===&#x27;range&#x27;?+e.value:e.value;sync();});$(key).addEventListener(&#x27;change&#x27;,save);}
  $(&#x27;play&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(running){stop();save();return;}const key=s.view===&#x27;seam&#x27;?&#x27;step&#x27;:&#x27;pos&#x27;;if(s[key]&gt;=100)s[key]=0;running=true;last=performance.now();$(&#x27;play&#x27;).textContent=&#x27;Ⅱ Пауза&#x27;;raf=requestAnimationFrame(tick);});
- $(&#x27;top&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{stop();s.pos=50;sync();save();});
+ function jump(pos,view=s.view){stop();s.pos=pos;s.view=view;sync();save();}
+ $(&#x27;top&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;jump(8+92*joints[2].q));
+ $(&#x27;start&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;jump(0,&#x27;arch&#x27;));
+ $(&#x27;shoulder&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;jump(joints.length?obstacles.find(o=&gt;o.label===&#x27;У1&#x27;).stop:25,&#x27;detail&#x27;));
+ $(&#x27;weld&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{s.step=25;jump(8+92*seams[0].q,&#x27;seam&#x27;);});
  window.addEventListener(&#x27;openai:set_globals&#x27;,e=&gt;{if(e.detail?.globals?.widgetState){stop();restore(e.detail.globals.widgetState);sync();}});
  restore(window.openai?.widgetState);new ResizeObserver(draw).observe($(&#x27;scene&#x27;));sync();
  // Exposed read-only snapshots for automated checks and transparent model inspection.
- root.perimetr={state:()=&gt;({...s}),model:()=&gt;({...model()}),profile,wheel};
+ root.perimetr={state:()=&gt;({...s}),model:()=&gt;({...model()}),profile,wheel,route,obstacles:()=&gt;obstacles.map(o=&gt;({...o})),conflict:()=&gt;conflict(model()),length:totalLength};
 })();
 &lt;/script&gt;
 
