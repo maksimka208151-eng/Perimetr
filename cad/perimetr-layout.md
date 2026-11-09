@@ -52,9 +52,9 @@
 
 ## Файлы и следующий обмер
 
-- `perimetr-hoop-D270.step` — основной обруч в рабочем положении.
-- `perimetr-hoop-open-D270.step` — раскрытое положение с поворотом боковых дуг на 42°.
-- `perimetr-transfer-clamp-D270.step` — габарит вспомогательной головки.
+- [Основной обруч в рабочем положении](models/perimetr-hoop-D270.step).
+- [Раскрытый обруч с поворотом боковых дуг на 42°](models/perimetr-hoop-open-D270.step).
+- [Габарит вспомогательной головки](models/perimetr-transfer-clamp-D270.step).
 - `perimetr-layout.py` — параметрический исходник CadQuery. Для пересборки установите CadQuery и запустите `python perimetr-layout.py --diameter 300`.
 - `perimetr-layout.png` — обзор сборок с опорным цилиндром. Цилиндр в файлы STEP не входит.
 
