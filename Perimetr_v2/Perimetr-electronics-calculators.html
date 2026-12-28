@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perimetr — калькуляторы для промежуточного аудита</title>
+<style>
+:root{color-scheme:light dark;--foreground:CanvasText;--viz-series-1:#2385cb;--viz-series-2:#b65b20;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:Canvas;color:CanvasText}
+main{max-width:920px;margin:auto;padding:24px;box-sizing:border-box}
+h1{font-size:1.6rem;margin:0 0 12px} h2{font-size:1.3rem;margin:0 0 16px} h3{font-size:1.1rem;margin:0}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0 32px}
+section{padding:20px 0;margin:16px 0 32px;border-top:1px solid color-mix(in srgb,CanvasText 20%,transparent);scroll-margin-top:16px}
+.form-control,.form-select{box-sizing:border-box;width:100%;min-width:0;font:inherit;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:6px;padding:7px;background:Canvas;color:CanvasText}
+.btn{font:inherit;background:Canvas;color:CanvasText;border:1px solid color-mix(in srgb,CanvasText 45%,transparent);border-radius:6px;padding:8px 12px;cursor:pointer}
+.viz-row{display:flex;gap:8px;flex-wrap:wrap}.text-small{font-size:.85rem;opacity:.85}
+[role="alert"]{color:#b65b20}.form-label{font-size:.9rem}
+hr{border:none;border-top:1px solid color-mix(in srgb,CanvasText 20%,transparent);width:100%}
+@media(max-width:520px){main{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Материалы для промежуточного аудита · Perimetr</h1>
+<p>Калькуляторы к инженерной записке от 19 декабря 2026 года. Работают локально, без подключения к сети. Изменённые параметры действуют до обновления страницы.</p>
+<nav><a href="#drive">Колёсный привод</a><a href="#budget">Смета по этапам</a></nav>
+<section id="drive"><h2>§ 4.1. Колёсный привод</h2>
+<div id="peri-wheel" role="region" aria-label="Расчёт бокового колеса по механической модели для симметричных контактов">
+<style>
+#peri-wheel{display:grid;grid-template-columns:minmax(0,1fr);gap:1em;font-family:system-ui,sans-serif;color:var(--foreground,CanvasText)}
+#peri-wheel .fgroup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:.65em}
+#peri-wheel .ffield{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:.3em}
+#peri-wheel .results{display:grid;gap:.7em}
+#peri-wheel .metric{display:grid;gap:.35em}
+#peri-wheel .line{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4em}
+#peri-wheel .value{font-variant-numeric:tabular-nums;font-weight:500}
+#peri-wheel .track{height:.55em;background:color-mix(in srgb,currentColor 8%,transparent)}
+#peri-wheel .bar{height:100%;background:var(--viz-series-1,Highlight);transition:width .2s ease}
+#peri-wheel .bar.over{background:var(--viz-series-2,Mark)}
+@media(prefers-reduced-motion:reduce){#peri-wheel .bar{transition:none}}
+</style>
+<div class="single"><h3>Проверка одного бокового колеса</h3><div class="text-small">Центр масс на оси · D = 50 мм · c = 0,02 · K = 3 · КПД передачи 90%</div></div>
+<div class="fgroup">
+<div class="ffield"><label class="form-label" for="pw-mass">Масса, кг</label><input class="form-control" id="pw-mass" type="number" min="0" step="any" inputmode="decimal" value="5"></div><div class="ffield"><label class="form-label" for="pw-mu">Сцепление μ</label><input class="form-control" id="pw-mu" type="number" min="0" step="any" inputmode="decimal" value="0.7"></div><div class="ffield"><label class="form-label" for="pw-ratio">Передача i</label><input class="form-control" id="pw-ratio" type="number" min="0" step="any" inputmode="decimal" value="2.5"></div>
+</div>
+<div class="viz-row"><button class="btn" type="button" id="pw-low">Масса 5 кг</button> <button class="btn" type="button" id="pw-high">Масса 6,809 кг</button></div>
+<div id="pw-error" role="alert" hidden></div>
+<div id="pw-result" aria-live="polite"><div class="results">
+<div class="line"><span>Боковое колесо с запасом</span><span class="value" id="pw-wheel"></span></div>
+<div class="metric"><div class="line"><span>Тензодатчик 20 кгс</span><span class="value" id="pw-val0"></span></div><div class="track"><div class="bar" id="pw-bar0"></div></div><div id="pw-note0" class="text-small"></div></div><div class="metric"><div class="line"><span>Момент на выходе 37D</span><span class="value" id="pw-val1"></span></div><div class="track"><div class="bar" id="pw-bar1"></div></div><div id="pw-note1" class="text-small"></div></div><div class="metric"><div class="line"><span>Обороты 37D для 50 мм/с</span><span class="value" id="pw-val2"></span></div><div class="track"><div class="bar" id="pw-bar2"></div></div><div id="pw-note2" class="text-small"></div></div>
+</div></div>
+<div class="text-small">Предел шкалы оборотов — оценка при 12 В с расчётным моментом. Сравнение статическое. Удары, смещение массы и нагрев требуют отдельных проверок.</div></div>
+<script>
+(()=>{
+const root=document.getElementById('peri-wheel'),e=s=>root.querySelector('#pw-'+s), keys=['mass','mu','ratio'],fmt=(n,d)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calculate(m,mu,i){
+const N=m*9.81/(mu-.06),T=N*mu*.025,geared=T/(.9*i),need=60*50*i/(Math.PI*50),n=Math.max(0,76*(1-geared/(45*.0980665)));return {N,T,geared,need,n}
+}
+function test([m,mu,i]){return [m,mu,i].every(v=>Number.isFinite(v))&&m>0&&m<1000&&mu>.06&&mu<=3&&i>0&&i<100}
+function show(){
+const vals=keys.map(k=>Number(e(k).value));const ok=test(vals);
+e('error').hidden=ok;e('result').hidden=!ok;
+if(!ok){e('error').textContent='Укажите положительную массу до 1000 кг, 0,06 < μ ≤ 3 и 0 < i < 100. При μ ≤ 0,06 у модели нет конечного решения.';return}
+const {N,T,geared,need,n}=calculate(...vals);e('wheel').textContent=fmt(T,3)+' Н·м';
+[[N,20*9.80665,'Н',2],[geared,10*.0980665,'Н·м',3],[need,n,'об/мин',2]].forEach(([x,lim,u,d],j)=>{
+const pct=lim>0?x*100/lim:Infinity;const fail=x>lim;
+e('bar'+j).style.width=Math.min(pct,100)+'%';e('bar'+j).className='bar'+(fail?' over':'');
+e('val'+j).textContent=fmt(x,d)+' / '+fmt(lim,d)+' '+u;
+e('note'+j).textContent=lim<=0?'За пределами модели двигателя':(fail?(j===2?'Недостаточно оборотов':'Превышение предела'):'В пределах модели')+' · '+fmt(pct,1)+'% от ориентира';
+});
+return vals
+}
+function save(){const v=show();if(v)try{const ret=window.openai?.setWidgetState?.({wheel:v});if(ret?.catch)ret.catch(()=>{})}catch{}}
+function restore(o){const a=o?.wheel;if(Array.isArray(a)&&a.length===3&&test(a))keys.forEach((k,i)=>e(k).value=a[i]);show()}
+keys.forEach(k=>{e(k).oninput=show;e(k).onchange=save});
+e('low').onclick=()=>{e('mass').value=5;save()};e('high').onclick=()=>{e('mass').value=6.808527;save()};
+restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',event=>{const s=event.detail?.globals?.widgetState;if(s)restore(s)})
+})();
+</script>
+</section>
+<section id="budget"><h2>§ 8.3. Смета по этапам</h2>
+<div id="perimetr-bom" role="region" aria-label="Смета прототипа с выбором последнего этапа и изменяемыми ценами">
+<style>
+#perimetr-bom{display:grid;gap:1em;min-width:0;color:var(--foreground,CanvasText);font-family:system-ui,sans-serif}
+#perimetr-bom .group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:.7em;min-width:0}
+#perimetr-bom .single{display:grid;grid-template-columns:minmax(0,1fr);gap:.35em;min-width:0}
+#perimetr-bom .triple{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr));gap:.7em;min-width:0}
+#perimetr-bom .numeric{font-variant-numeric:tabular-nums;text-align:right}
+#perimetr-bom .statline{display:flex;gap:1em;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+#perimetr-bom .totals{display:grid;gap:.4em}
+#perimetr-bom .emph{font-weight:500;font-variant-numeric:tabular-nums}
+#perimetr-bom .cols{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6em .8em;align-items:center}
+#perimetr-bom .track{background:color-mix(in srgb,currentColor 7%,transparent);height:.55em}
+#perimetr-bom .fill{background:var(--viz-series-1,Highlight);height:100%;transition:width .18s ease}
+@media (prefers-reduced-motion: reduce){#perimetr-bom .fill{transition:none}}
+</style>
+<div class="group">
+<div class="single"><label class="form-label" for="pb-end">Включить этапы по</label><select id="pb-end" class="form-select"><option value="0">A · Два приёмника</option><option value="1">B · Регистратор</option><option value="2" selected>C · Одно колесо</option><option value="3">D · Четыре колеса</option><option value="4">E · Лучи</option><option value="5">F · Переход</option><option value="6">G · Автономное питание</option></select></div>
+<div class="single"><label class="form-label" for="pb-rate">Курс, ₽ за 1 USD</label><input id="pb-rate" class="form-control" type="number" step="any" min="0.01" value="100" inputmode="decimal"></div></div>
+<div class="totals" aria-live="polite"><div class="statline"><span id="pb-range">Этапы A–C</span><span class="emph" id="pb-total">38 625 ₽</span></div><div class="statline"><span id="pb-margin">Остаток от 50 000 ₽</span><span id="pb-diff" class="emph">11 375 ₽</span></div></div>
+<div id="pb-bars" class="cols" aria-label="Распределение затрат по включённым этапам"></div>
+<hr>
+<div class="single"><label class="form-label" for="pb-item">Стоимость отдельной позиции</label><select id="pb-item" class="form-select"></select></div>
+<div class="triple"><div class="single"><label class="form-label" id="pb-lq" for="pb-q">Нужно, шт.</label><input type="number" class="form-control" min="0" step="1" inputmode="numeric" id="pb-q"></div><div class="single"><label class="form-label" id="pb-lown" for="pb-own">Уже есть, шт.</label><input type="number" class="form-control" min="0" step="1" inputmode="numeric" id="pb-own"></div><div class="single"><label class="form-label" id="pb-lprice" for="pb-price">За единицу, ₽</label><input type="number" class="form-control" min="0" step="any" inputmode="decimal" id="pb-price"></div></div>
+<div class="statline" aria-live="polite"><span id="pb-needed"></span><span id="pb-sub" class="emph"></span></div>
+<div role="alert" id="pb-alert" hidden></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('perimetr-bom'),el=s=>root.querySelector('#pb-'+s), base=[["A","MA40S4R, приёмник 40 кГц",2,2,410,0],["A","AD620ANZ, DIP-8",2,0,705,0],["A","MB-Mini 170",2,0,140,0],["A","Пассивные детали RX40",1,0,250,0],["A","Батарея 9 В и клипса",2,0,240,0],["A","Перемычки и держатели",1,0,240,0],["B","Raspberry Pi 4 Model B, 2 ГБ",1,0,7227,0],["B","microSD High Endurance 32 ГБ",1,0,950,0],["B","Блок USB-C 5 В, 3 А для Pi",1,0,790,0],["B","Радиатор и крепёж платы",1,0,350,0],["B","NUCLEO-G474RE",1,0,3760,0],["B","TLV9064IDR, четыре ОУ",2,0,220,0],["B","Плата приёмника, RC, защита, LDO",1,0,1700,0],["B","Короткие USB и экранированные кабели",1,0,650,0],["C","Pololu 4756, 12 В, 131:1",1,0,60.95,1],["C","Pololu 4035, DRV8874",1,0,11.94,1],["C","Raspberry Pi Pico, RP2040",1,0,490,0],["C","SN74LVC245A и обвязка",1,0,160,0],["C","Тензобалка на 20 кг, полный мост",1,0,228,0],["C","HX711 с доступным RATE",1,0,150,0],["C","Mean Well GST160A12-R7B",1,0,6731,0],["C","Кабель сети и ответная часть R7B",1,0,850,0],["C","Стоп, реле DC, предохранители",1,0,2300,0],["C","INA226 и шунт 2 мОм, 5 Вт",1,0,800,0],["C","Плата, TVS, фильтры, датчик нагрева",1,0,1100,0],["D","Pololu 4756, 12 В, 131:1",3,0,60.95,1],["D","Pololu 4035, DRV8874",3,0,11.94,1],["D","Raspberry Pi Pico, RP2040",1,0,490,0],["D","SN74LVC245A и обвязка",1,0,160,0],["D","Тензобалка на 20 кг, полный мост",3,0,228,0],["D","HX711 с доступным RATE",3,0,150,0],["D","LSM6DSOX на плате 3,3 В",1,0,950,0],["D","Активный USB-хаб и кабели",1,0,1500,0],["D","Жгуты, защита, плата распределения",1,0,2800,0],["D","Удерживающий тормоз и ключ",4,0,2000,0],["E","ST3215 12 В с датчиком положения",8,0,2695,0],["E","Waveshare Bus Servo Adapter (A)",1,0,1450,0],["E","Концевики и датчики замков",8,0,180,0],["E","I/O MCP23017, разъёмы, защита",1,0,1100,0],["E","Разводка питания и фиксаторы лучей",1,0,3200,0],["F","Мотор-редуктор узла сжатия",1,0,7000,0],["F","Мотор-редуктор стрелы с тормозом",1,0,15000,0],["F","Pololu G2 18v17, 2991",2,0,44.95,1],["F","Pico RP2040, переход",1,0,490,0],["F","Тензодатчик губки с усилителем",2,0,3000,0],["F","Датчики хода, угла и концевики",1,0,2500,0],["F","Замки, контроль фиксации и жгуты",1,0,4000,0],["G","АКБ 4S, 4 А·ч с BMS",1,0,8000,0],["G","Зарядное устройство к выбранной АКБ",1,0,2200,0],["G","DC/DC 12 В, 20 А, buck-boost",1,0,7500,0],["G","Pololu D24V50F5, 5 В",1,0,32.95,1],["G","Вспомогательное питание 5 В",1,0,1300,0],["G","Защита АКБ, DC-коммутация, шунт",1,0,4500,0]], letters='ABCDEFG',labels=['RX40','Регистрация','Колесо','Ходовая','Суставы','Захват','Питание'];
+const money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+let idx=12, end=2, rate=100, rows=base.map(a=>a.slice());
+const valid=(v,q)=>Number.isFinite(v)&&v>=0&&v<=1e8&&(!q||Number.isInteger(v));
+function price(i){const a=rows[i];return Math.max(a[2]-a[3],0)*a[4]*(a[5]?rate:1)}
+function render(){
+const sums=Array(7).fill(0);
+rows.forEach((a,i)=>{sums[letters.indexOf(a[0])]+=price(i)});
+const visible=sums.slice(0,end+1),total=visible.reduce((a,b)=>a+b,0);
+el('range').textContent=end===0?'Этап A':'Этапы A–'+letters[end];
+el('total').textContent=money(total);
+el('margin').textContent=total>50000?'Сверх 50 000 ₽':'Остаток от 50 000 ₽';
+el('diff').textContent=money(Math.abs(50000-total));
+const mx=Math.max(1,...visible);
+if(el('bars').children.length!==visible.length*3)el('bars').innerHTML=visible.map((a,i)=>'<span>'+letters[i]+' · '+labels[i]+'</span><div class="track"><div class="fill" id="pb-b'+i+'"></div></div><span class="numeric" id="pb-v'+i+'"></span>').join('');
+visible.forEach((a,i)=>{el('b'+i).style.width=(100*a/mx)+'%';el('v'+i).textContent=money(a)});
+el('sub').textContent=money(price(idx));el('needed').textContent='Купить '+Math.max(0,rows[idx][2]-rows[idx][3])+' шт.';
+}
+function fill(){
+const a=rows[idx];el('q').value=a[2];el('own').value=a[3];el('price').value=a[4];el('lprice').textContent='За единицу, '+(a[5]?'USD':'₽');el('alert').hidden=true;
+}
+function list(){
+if(letters.indexOf(rows[idx][0])>end)idx=0;
+el('item').innerHTML=rows.map((a,i)=>letters.indexOf(a[0])<=end?'<option value="'+i+'">'+a[0]+' · '+a[1]+'</option>':'').join('');el('item').value=idx;el('end').value=end;el('rate').value=rate;fill();render()
+}
+function edit(){
+const fields=['rate','q','own','price'], v=fields.map(s=>el(s).value===''?NaN:Number(el(s).value));
+if(!v.every((n,i)=>valid(n,i===1||i===2))||v[0]<=0){el('alert').hidden=false;el('alert').textContent='Проверьте курс, цену и целые количества. Показан последний корректный итог.';return false}
+el('alert').hidden=true;rate=v[0];rows[idx][2]=v[1];rows[idx][3]=v[2];rows[idx][4]=v[3];render();return true
+}
+function save(){
+const changes=[];rows.forEach((a,i)=>{if(a[2]!==base[i][2]||a[3]!==base[i][3]||a[4]!==base[i][4])changes.push([i,a[2],a[3],a[4]])});
+try{const ret=window.openai?.setWidgetState?.({v:1,end,rate,changes});if(ret?.catch)ret.catch(()=>{})}catch{}
+}
+function restore(s){
+if(s?.v===1&&valid(s.end,true)&&s.end<7&&valid(s.rate,false)&&s.rate>0&&Array.isArray(s.changes)){
+end=s.end;rate=s.rate;rows=base.map(a=>a.slice());s.changes.slice(0,53).forEach(a=>{if(Array.isArray(a)&&a.length===4&&a.every((v,i)=>valid(v,i!==3))&&a[0]<rows.length)rows[a[0]].splice(2,3,...a.slice(1))})}
+list()
+}
+el('end').onchange=()=>{end=Number(el('end').value);list();save()};
+el('item').onchange=()=>{idx=Number(el('item').value);fill();render()};
+for(const key of ['q','own','price','rate']){el(key).oninput=edit;el(key).onchange=()=>{if(edit())save()}};
+restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState;if(s)restore(s)})
+})();
+</script>
+</section>
+</main>
+</body>
+</html>
